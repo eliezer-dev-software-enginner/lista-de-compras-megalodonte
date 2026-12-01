@@ -1,39 +1,31 @@
 # Lista de Compras
 
-An Android shopping list sample built with Megalodonte and a JSONC interface. Add items, mark or unmark them by their displayed number, and remove them. The list is stored on the device with Android `SharedPreferences`.
+Megalodonte Android shopping list sample built with native Megalodonte
+components. It targets Android 15 (API 35).
 
-The screen is defined in [`app/src/main/assets/views/home.view.jsonc`](app/src/main/assets/views/home.view.jsonc) and rendered as native Android components by the Megalodonte bridge, without a WebView. The [Android JSONC guide](https://github.com/eliezer-dev-software-enginner/megalodonte-android/blob/main/docs/JSONC_ANDROID.md) describes supported components, bindings, and platform properties.
+## Behavior
 
-## Requirements
+- Add items, mark or unmark them by displayed number, and remove them.
+- The list is stored on the device with Android `SharedPreferences`.
+- If saved data cannot be read, the app offers a reset action.
 
-- JDK 17 and Android SDK Platform 35. The project targets Android 15 (API 35) and has a minimum SDK of 35.
-- Checkouts of `megalodonte-android`, `megalodonte-core`, `megalodonte-theme`, and `megalodonte-reactivity`. These are separate projects and are not included here.
-
-Place the checkouts in this layout relative to this repository:
-
-```text
-framework/
-├── megalodonte-android/
-└── libraries/
-    ├── megalodonte-core/
-    ├── megalodonte-theme/
-    └── megalodonte-reactivity/
-```
-
-By default, Gradle looks for `framework/` two directories above this repository. Alternatively, set `MEGALODONTE_ANDROID_HOME` to the `megalodonte-android` checkout; the three library checkouts must then be in a sibling `libraries/` directory. See [`settings.gradle.kts`](settings.gradle.kts) for the exact paths.
+The screen is implemented in Java with Megalodonte components rendered by the
+Android bridge.
 
 ## Build and run
 
-From the repository root, run:
+This project requires JDK 17, Android SDK Platform 35, and local checkouts of the
+Megalodonte Android framework and its required libraries as configured in
+[`settings.gradle.kts`](settings.gradle.kts).
+
+From the project root:
 
 ```sh
 ./gradlew :app:assembleDebug :app:lintDebug :app:check
 ```
 
-The debug APK is written to `app/build/outputs/apk/debug/app-debug.apk`. Open the project in Android Studio to run it on an Android 15 device or emulator. If the editor reports an import or constructor error while Gradle builds successfully, use **Sync Project with Gradle Files** to refresh the local framework modules.
+The debug APK is generated at `app/build/outputs/apk/debug/app-debug.apk`.
 
-## Use
+## License
 
-Enter an item in **Novo item** and tap **Adicionar item**. To mark or unmark an item, enter its displayed number in **Número do item** and tap **Marcar / desmarcar**. Use **Remover item** with the displayed number to delete it.
-
-This project was generated with `megalodonte-cli --platform android --mode jsonc` and then completed as a functional sample.
+This project is licensed under the [MIT License](LICENSE).
